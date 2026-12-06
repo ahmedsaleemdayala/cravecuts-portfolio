@@ -1,0 +1,61 @@
+// All site content in one place. Prices = pricing/packages.md (launch prices).
+export const CONTACT = {
+  email: 'cravecutsbyahmed@gmail.com',
+  instagram: 'https://instagram.com/cravecutsbyahmed',
+  instagramDm: 'https://ig.me/m/cravecutsbyahmed', // opens a DM chat directly
+  handle: '@cravecutsbyahmed',
+  fiverr: 'https://www.fiverr.com/s/kX2mA2N',
+}
+
+// Concept reels for FICTIONAL brands. Never present as client work.
+export const REELS = [
+  { slug: 'saffron-and-bean', brand: 'Saffron & Bean', style: 'Café', city: 'Dubai Marina' },
+  { slug: 'blaze-and-bun', brand: 'Blaze & Bun', style: 'Burgers', city: 'London' },
+  { slug: 'zaitoon-grill', brand: 'Zaitoon Grill', style: 'Arabic grill', city: 'Downtown Dubai' },
+  { slug: 'velvet-and-crumb', brand: 'Velvet & Crumb', style: 'Desserts', city: 'Brooklyn' },
+  { slug: 'ember-and-slice', brand: 'Ember & Slice', style: 'Pizza', city: 'Chicago' },
+  { slug: 'sable-room', brand: 'Sable Room', style: 'Fine dining', city: 'Riyadh' },
+]
+
+export const FEATURES = [
+  { title: 'Menu & prices on screen', body: 'Your dishes and exact prices appear right on the reel, so viewers know what to order.' },
+  { title: 'Offer card built in', body: 'Meal deal, weekend offer or family feast, shown as a bold card before the end.' },
+  { title: 'Beat-synced music', body: 'Every cut lands on the beat. Original, royalty-free music, safe for Instagram, TikTok and YouTube.' },
+  { title: 'No filming day', body: 'Food shots are AI-generated to match photos of your real dishes. Or I edit your own clips.' },
+  { title: 'Arabic or English', body: 'On-screen text in English, with an Arabic version available for Gulf audiences.' },
+  { title: 'Ready to post', body: '9:16 vertical, 1080×1920, with a cover image and caption on Standard and Premium.' },
+]
+
+export const STEPS = [
+  { title: 'Send', body: 'Your menu, prices, offer and clear photos of your dishes.' },
+  { title: 'I plan', body: 'Hook, food scenes, on-screen prices and the end card.' },
+  { title: 'Draft', body: 'Your 9:16 reel with beat-synced music, to watch on your phone.' },
+  { title: 'Final', body: 'Revisions, then post it on Instagram, TikTok and Shorts.' },
+]
+
+export const PACKAGES = [
+  { tier: 'Basic', name: 'Single Reel', price: 45, items: ['1 reel · 15–20 sec', '3 food scenes', '3 menu items + prices', 'Logo + end card', '1 revision · 4 days'] },
+  { tier: 'Standard', name: 'Promo Reel', price: 85, popular: true, items: ['1 reel · 25–30 sec', '4 food scenes', '4 items + offer card', 'Cover image + caption', '2 revisions · 3 days'] },
+  { tier: 'Premium', name: 'Reel Pack', price: 180, items: ['3 reels · 25–30 sec each', 'Different dishes or offers', 'Covers + captions', '3 revisions', '6 days'] },
+]
+
+export const MONTHLY = { price: 240, body: '4 Standard reels a month (one a week), covers and captions included. Minimum 2 months.' }
+
+export const ADDONS = [
+  ['Extra reel', '+$45'],
+  ['Arabic text version', '+$20'],
+  ['48-hour delivery', '+$25'],
+  ['Extra revision', '+$10'],
+  ['1:1 + 16:9 versions', '+$15'],
+]
+
+export const FAQ = [
+  { q: 'Do you film at my restaurant?', a: 'No. The food shots are AI-generated to match photos of your real dishes, so there is no filming day. If you already have your own videos, I can edit those instead.' },
+  { q: 'Will the reel look like my food?', a: 'I match your photos as closely as possible: plating, colours and portion style. That is why clear photos of each dish matter. Revisions are included if something looks off.' },
+  { q: 'What do I need to send?', a: 'Your logo, the dishes you want to show with exact prices, any offer or deal, and clear photos of each dish.' },
+  { q: 'Is the music copyright-free?', a: 'Yes. It is original and royalty-free, so you can post on Instagram, TikTok, Facebook and YouTube without copyright claims.' },
+  { q: 'Do I need to label it as AI on Instagram?', a: 'Instagram asks for an AI label on AI-generated content. It is one toggle when you post, and I will show you where.' },
+  { q: 'Are the reels on this page client work?', a: 'No. They are concept reels made for fictional brands, to show the style. Your reel is made for your place, with your dishes and prices.' },
+  { q: 'Can you guarantee more orders?', a: 'Nobody can honestly guarantee that. I guarantee a polished, on-brand reel delivered on time.' },
+  { q: 'How do I pay?', a: 'Order through Fiverr, or pay directly via Payoneer: 50% upfront, 50% on delivery.' },
+]
