@@ -99,7 +99,7 @@ function Hero() {
 function Work() {
   return (
     <section id="work" className="mx-auto max-w-6xl px-5 py-20">
-      <SectionTitle kicker="Sample work" title="Six styles, one formula">
+      <SectionTitle kicker="Sample work" title="Nine styles, one formula">
         Concept reels made for fictional brands, to show what your place could look like. Tap the speaker for sound.
       </SectionTitle>
       <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">

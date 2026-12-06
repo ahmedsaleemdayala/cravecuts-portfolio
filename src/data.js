@@ -15,6 +15,9 @@ export const REELS = [
   { slug: 'velvet-and-crumb', brand: 'Velvet & Crumb', style: 'Desserts', city: 'Brooklyn' },
   { slug: 'ember-and-slice', brand: 'Ember & Slice', style: 'Pizza', city: 'Chicago' },
   { slug: 'sable-room', brand: 'Sable Room', style: 'Fine dining', city: 'Riyadh' },
+  { slug: 'smoke-and-timber', brand: 'Smoke & Timber', style: 'Texas BBQ', city: 'Austin' },
+  { slug: 'masala-lane', brand: 'Masala Lane', style: 'Biryani & curry', city: 'Birmingham' },
+  { slug: 'noor-majlis', brand: 'Noor Majlis', style: 'Ramadan iftar', city: 'Dubai' },
 ]
 
 export const FEATURES = [
