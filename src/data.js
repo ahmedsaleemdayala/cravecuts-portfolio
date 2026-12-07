@@ -2,7 +2,6 @@
 export const CONTACT = {
   email: 'cravecutsbyahmed@gmail.com',
   instagram: 'https://instagram.com/cravecutsbyahmed',
-  instagramDm: 'https://ig.me/m/cravecutsbyahmed', // opens a DM chat directly
   handle: '@cravecutsbyahmed',
   fiverr: 'https://www.fiverr.com/s/kX2mA2N',
 }

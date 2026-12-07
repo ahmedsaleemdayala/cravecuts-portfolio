@@ -228,6 +228,23 @@ function Faq() {
 }
 
 function Contact() {
+  const [copied, setCopied] = useState(false)
+  // mailto does nothing on PCs without a mail app, so also copy the address and say so.
+  const copyEmail = () => {
+    let ok = false
+    try { // sync copy works inside the click on every browser
+      const t = document.createElement('textarea')
+      t.value = CONTACT.email
+      t.setAttribute('readonly', '')
+      t.style.position = 'fixed'; t.style.opacity = '0'
+      document.body.appendChild(t); t.select()
+      ok = document.execCommand('copy')
+      t.remove()
+    } catch { /* ignore */ }
+    const done = () => { setCopied(true); setTimeout(() => setCopied(false), 5000) }
+    if (ok) done()
+    else navigator.clipboard?.writeText(CONTACT.email).then(done).catch(() => {})
+  }
   return (
     <section id="contact" className="relative overflow-hidden border-t border-line/60">
       <div className="pointer-events-none absolute -bottom-52 left-1/2 h-[30rem] w-[50rem] -translate-x-1/2 rounded-full bg-brand/25 blur-[140px]" />
@@ -238,10 +255,15 @@ function Contact() {
           Tell me your restaurant name, city and the dishes you want to push. I'll reply with a plan and the right package.
         </p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <Button href={mail}>Email {CONTACT.email}</Button>
-          <Button href={CONTACT.instagramDm} variant="ghost" target="_blank" rel="noopener">DM "REEL" on Instagram</Button>
+          <Button href={mail} onClick={copyEmail}>Email {CONTACT.email}</Button>
+          <Button href={CONTACT.instagram} variant="ghost" target="_blank" rel="noopener">DM "REEL" on Instagram</Button>
           {CONTACT.fiverr && <Button href={CONTACT.fiverr} variant="ghost" target="_blank" rel="noopener">Order on Fiverr</Button>}
         </div>
+        <p className="mt-5 text-sm text-cream/70" aria-live="polite">
+          {copied
+            ? <span className="font-bold text-brand">Email address copied. Paste it into Gmail, Outlook or any mail app.</span>
+            : <>Or write to <span className="select-all font-bold text-cream">{CONTACT.email}</span> from any mail app.</>}
+        </p>
       </div>
     </section>
   )
