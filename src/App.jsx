@@ -99,12 +99,13 @@ function Hero() {
 function Work() {
   return (
     <section id="work" className="mx-auto max-w-6xl px-5 py-20">
-      <SectionTitle kicker="Sample work" title="Nine styles, one formula">
+      <SectionTitle kicker="Sample work" title="Thirteen styles, one formula">
         Concept reels made for fictional brands, to show what your place could look like. Tap the speaker for sound.
       </SectionTitle>
-      <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
+      {/* flex-wrap + justify-center so an odd last reel sits centred instead of alone on the left */}
+      <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
         {REELS.map((r, i) => (
-          <figure key={r.slug}>
+          <figure key={r.slug} className="w-[calc(50%-0.5rem)] sm:w-[calc(50%-0.75rem)] lg:w-[calc((100%-3rem)/3)]">
             <Reel slug={r.slug} label={`${r.brand} concept reel`} />
             <figcaption className="mt-3 px-1">
               <span className="block font-bold"><span className="text-brand">{String(i + 1).padStart(2, '0')}</span> {r.style}</span>

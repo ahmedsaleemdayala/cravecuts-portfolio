@@ -17,6 +17,10 @@ export const REELS = [
   { slug: 'smoke-and-timber', brand: 'Smoke & Timber', style: 'Texas BBQ', city: 'Austin' },
   { slug: 'masala-lane', brand: 'Masala Lane', style: 'Biryani & curry', city: 'Birmingham' },
   { slug: 'noor-majlis', brand: 'Noor Majlis', style: 'Ramadan iftar', city: 'Dubai' },
+  { slug: 'yolk-and-linen', brand: 'Yolk & Linen', style: 'Brunch café', city: 'Manchester' },
+  { slug: 'holler-and-crunch', brand: 'Holler & Crunch', style: 'Hot chicken', city: 'Atlanta' },
+  { slug: 'neon-dallah', brand: 'Neon Dallah', style: 'Karak cafeteria', city: 'Sharjah' },
+  { slug: 'jamr-and-saj', brand: 'Jamr & Saj', style: 'Street food', city: 'Jeddah' },
 ]
 
 export const FEATURES = [
