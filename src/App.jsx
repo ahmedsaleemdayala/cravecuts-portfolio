@@ -258,6 +258,7 @@ function Contact() {
         <div className="mt-9 flex flex-wrap justify-center gap-3">
           <Button href={mail} onClick={copyEmail}>Email {CONTACT.email}</Button>
           <Button href={CONTACT.instagram} variant="ghost" target="_blank" rel="noopener">DM "REEL" on Instagram</Button>
+          {CONTACT.whatsapp && <Button href={`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(CONTACT.whatsappText)}`} variant="ghost" target="_blank" rel="noopener">WhatsApp</Button>}
           {CONTACT.fiverr && <Button href={CONTACT.fiverr} variant="ghost" target="_blank" rel="noopener">Order on Fiverr</Button>}
         </div>
         <p className="mt-5 text-sm text-cream/70" aria-live="polite">
@@ -281,6 +282,26 @@ function Footer() {
   )
 }
 
+function WhatsAppButton() {
+  if (!CONTACT.whatsapp) return null
+  const href = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(CONTACT.whatsappText)}`
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener"
+      aria-label="Chat on WhatsApp"
+      title="Chat on WhatsApp"
+      className="group fixed right-3 top-1/2 z-50 flex -translate-y-1/2 items-center gap-2 rounded-full bg-[#25D366] p-3 text-white shadow-lg shadow-black/40 ring-1 ring-white/20 transition hover:scale-105 hover:bg-[#1ebe5b] focus:outline-none focus-visible:ring-4 focus-visible:ring-white/70 sm:right-5"
+    >
+      <svg viewBox="0 0 32 32" className="h-7 w-7 fill-current" aria-hidden="true">
+        <path d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.29.6 4.53 1.74 6.5L3 29l6.68-1.75A12.96 12.96 0 0 0 16.04 29C23.2 29 29.04 23.18 29.04 16S23.2 3 16.04 3Zm0 23.65c-1.97 0-3.9-.53-5.58-1.53l-.4-.24-3.96 1.04 1.06-3.86-.26-.4A10.6 10.6 0 0 1 5.4 16c0-5.86 4.77-10.63 10.64-10.63 5.86 0 10.63 4.77 10.63 10.63 0 5.87-4.77 10.65-10.63 10.65Zm5.83-7.96c-.32-.16-1.89-.93-2.18-1.04-.3-.1-.5-.16-.72.16-.21.32-.82 1.04-1 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.21-.18-.32-.02-.5.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.1-1.12 2.67 0 1.57 1.15 3.09 1.31 3.3.16.21 2.26 3.45 5.47 4.84.77.33 1.36.53 1.83.67.77.25 1.47.21 2.02.13.62-.09 1.89-.77 2.16-1.52.27-.75.27-1.39.19-1.52-.08-.14-.29-.22-.61-.38Z"/>
+      </svg>
+      <span className="hidden pr-1 text-sm font-bold sm:group-hover:inline">WhatsApp</span>
+    </a>
+  )
+}
+
 export default function App() {
   return (
     <>
@@ -296,6 +317,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <WhatsAppButton />
     </>
   )
 }

@@ -4,6 +4,9 @@ export const CONTACT = {
   instagram: 'https://instagram.com/cravecutsbyahmed',
   handle: '@cravecutsbyahmed',
   fiverr: 'https://www.fiverr.com/s/kX2mA2N',
+  // WhatsApp number in international format, digits only (no +, no spaces). Empty = button hidden.
+  whatsapp: '923333093878',
+  whatsappText: "Hi Ahmed, I saw your reels on cravecuts.vercel.app and I'd like a promo reel for my restaurant.",
 }
 
 // Concept reels for FICTIONAL brands. Never present as client work.
