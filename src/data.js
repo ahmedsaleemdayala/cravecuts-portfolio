@@ -4,6 +4,7 @@ export const CONTACT = {
   instagram: 'https://instagram.com/cravecutsbyahmed',
   handle: '@cravecutsbyahmed',
   fiverr: 'https://www.fiverr.com/s/kX2mA2N',
+  upwork: 'https://www.upwork.com/freelancers/~01f5ef81da407bba72',
   // WhatsApp number in international format, digits only (no +, no spaces). Empty = button hidden.
   whatsapp: '923333093878',
   whatsappText: "Hi Ahmed, I saw your reels on cravecuts.vercel.app and I'd like a promo reel for my restaurant.",
@@ -66,5 +67,5 @@ export const FAQ = [
   { q: 'Do I need to label it as AI on Instagram?', a: 'Instagram asks for an AI label on AI-generated content. It is one toggle when you post, and I will show you where.' },
   { q: 'Are the reels on this page client work?', a: 'No. They are concept reels made for fictional brands, to show the style. Your reel is made for your place, with your dishes and prices.' },
   { q: 'Can you guarantee more orders?', a: 'Nobody can honestly guarantee that. I guarantee a polished, on-brand reel delivered on time.' },
-  { q: 'How do I pay?', a: 'Order through Fiverr, or pay directly via Payoneer: 50% upfront, 50% on delivery.' },
+  { q: 'How do I pay?', a: 'Order through Fiverr or Upwork, or pay directly via Payoneer: 50% upfront, 50% on delivery.' },
 ]

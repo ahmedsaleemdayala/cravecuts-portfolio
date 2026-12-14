@@ -160,7 +160,7 @@ function Packages() {
     <section id="packages" className="border-y border-line/60 bg-card/40">
       <div className="mx-auto max-w-6xl px-5 py-20">
         <SectionTitle kicker="Packages" title="Simple, fixed prices">
-          Order on Fiverr or directly (Payoneer: 50% upfront, 50% on delivery). Prices in USD.
+          Order on Fiverr, Upwork or directly (Payoneer: 50% upfront, 50% on delivery). Prices in USD.
         </SectionTitle>
         <div className="grid items-start gap-6 md:grid-cols-3">
           {PACKAGES.map((p) => (
@@ -260,6 +260,7 @@ function Contact() {
           <Button href={CONTACT.instagram} variant="ghost" target="_blank" rel="noopener">DM "REEL" on Instagram</Button>
           {CONTACT.whatsapp && <Button href={`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(CONTACT.whatsappText)}`} variant="ghost" target="_blank" rel="noopener">WhatsApp</Button>}
           {CONTACT.fiverr && <Button href={CONTACT.fiverr} variant="ghost" target="_blank" rel="noopener">Order on Fiverr</Button>}
+          {CONTACT.upwork && <Button href={CONTACT.upwork} variant="ghost" target="_blank" rel="noopener">Hire on Upwork</Button>}
         </div>
         <p className="mt-5 text-sm text-cream/70" aria-live="polite">
           {copied
