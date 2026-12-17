@@ -25,6 +25,8 @@ export const REELS = [
   { slug: 'holler-and-crunch', brand: 'Holler & Crunch', style: 'Hot chicken', city: 'Atlanta' },
   { slug: 'neon-dallah', brand: 'Neon Dallah', style: 'Karak cafeteria', city: 'Sharjah' },
   { slug: 'jamr-and-saj', brand: 'Jamr & Saj', style: 'Street food', city: 'Jeddah' },
+  { slug: 'copper-crema', brand: 'Copper Crema', style: 'Specialty coffee', city: 'London' },
+  { slug: 'hilal-and-honey', brand: 'Hilal & Honey', style: 'Ramadan sweets', city: 'Riyadh' },
 ]
 
 export const FEATURES = [
