@@ -29,6 +29,7 @@ export const REELS = [
   { slug: 'hilal-and-honey', brand: 'Hilal & Honey', style: 'Ramadan sweets', city: 'Riyadh' },
   { slug: 'noon-and-nutmeg', brand: 'Noon & Nutmeg', style: 'Neighbourhood cafe', city: 'Doha' },
   { slug: 'alder-and-dune', brand: 'Alder & Dune', style: 'Luxury hotel', city: 'Dubai' },
+  { slug: 'double-cheeseburger', brand: 'Unbranded sample', style: 'Burger fast cut', city: 'any city' },
 ]
 
 export const FEATURES = [
