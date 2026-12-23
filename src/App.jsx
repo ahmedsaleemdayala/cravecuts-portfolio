@@ -3,7 +3,7 @@ import Reel from './components/Reel.jsx'
 import Slide from './components/Slide.jsx'
 import Contact from './components/Contact.jsx'
 import { Button, Icon, Logo } from './components/ui.jsx'
-import { CONTACT, REELS, CATEGORIES, FEATURES, STEPS, PACKAGES, MONTHLY, ADDONS, FAQ, OFFER, OFFER_LIVE } from './data.js'
+import { CONTACT, REELS, CATEGORIES, FEATURES, STEPS, PACKAGES, MONTHLY, ADDONS, FAQ, OFFER, OFFER_LIVE, offerPrice } from './data.js'
 
 const YEAR = new Date().getFullYear()
 const NAV = [['Work', '#work'], ['Packages', '#packages'], ['How it works', '#how'], ['FAQ', '#faq']]
@@ -18,12 +18,11 @@ function SectionTitle({ title, children }) {
   )
 }
 
-function OfferBar({ setPkg }) {
+function OfferBar() {
   if (!OFFER_LIVE) return null
-  const normal = PACKAGES.find((p) => p.tier === OFFER.tier).price
   return (
-    <a href="#contact-form" onClick={() => setPkg(OFFER.tier)} className="block bg-cream px-5 py-2.5 text-center text-sm text-ink transition hover:bg-brand">
-      <strong>New Year offer:</strong> {OFFER.tier} reel ${OFFER.price} instead of ${normal} for the first 3 clients, until {OFFER.endsLabel}. <span className="font-bold underline underline-offset-2">Claim it</span>
+    <a href="#packages" className="block bg-cream px-5 py-2.5 text-center text-sm text-ink transition hover:bg-brand">
+      <strong>New Year offer:</strong> reels from ${Math.min(...Object.values(OFFER.prices))} for the first 3 clients, until {OFFER.endsLabel}. <span className="font-bold underline underline-offset-2">See prices</span>
     </a>
   )
 }
@@ -294,6 +293,11 @@ function Packages({ setPkg }) {
         <SectionTitle title="Simple, fixed prices">
           Order on Fiverr, Upwork or directly (Payoneer: 50% upfront, 50% on delivery). Prices in USD.
         </SectionTitle>
+        {OFFER_LIVE && (
+          <p className="mb-10 rounded-2xl border border-brand/60 p-5">
+            <strong className="text-brand">New Year offer</strong> for the first 3 clients who order directly with me (this form, WhatsApp or a DM), until {OFFER.endsLabel}. In return: an honest review and permission to show your reel as my work.
+          </p>
+        )}
         <div className="grid items-start gap-6 md:grid-cols-3">
           {PACKAGES.map((p, i) => (
             <Slide
@@ -305,17 +309,12 @@ function Packages({ setPkg }) {
                 <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-brand px-4 py-1 text-xs font-bold text-ink">RECOMMENDED</span>
               )}
               <p className="text-sm font-bold tracking-[0.2em] text-brand uppercase">{p.tier}</p>
-              {OFFER_LIVE && p.tier === OFFER.tier ? (
-                <p className="mt-3 heading text-5xl">${OFFER.price} <s className="text-2xl font-normal text-muted"><span className="sr-only">normal price </span>${p.price}</s></p>
+              {offerPrice(p.tier) ? (
+                <p className="mt-3 heading text-5xl">${offerPrice(p.tier)} <s className="text-2xl font-normal text-muted"><span className="sr-only">normal price </span>${p.price}</s></p>
               ) : (
                 <p className="mt-3 heading text-5xl">${p.price}</p>
               )}
               <p className="mt-1 text-muted">{p.name}</p>
-              {OFFER_LIVE && p.tier === OFFER.tier && (
-                <p className="mt-4 rounded-xl border border-brand/60 p-3 text-sm">
-                  <strong className="text-brand">New Year offer</strong> for the first 3 clients who order through this website, until {OFFER.endsLabel}. In return: an honest review and permission to show your reel as my work.
-                </p>
-              )}
               <ul className="mt-6 space-y-3 border-t border-line/70 pt-6 text-sm">
                 {p.items.map((it) => (
                   <li key={it} className="flex gap-3"><span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand" />{it}</li>
@@ -408,7 +407,7 @@ export default function App() {
   return (
     <>
       <a href="#work" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[60] focus:rounded focus:bg-brand focus:px-3 focus:py-2 focus:text-ink">Skip to work</a>
-      <OfferBar setPkg={setPkg} />
+      <OfferBar />
       <Header />
       <main>
         <Hero />

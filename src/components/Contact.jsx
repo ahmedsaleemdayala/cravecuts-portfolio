@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CONTACT, PACKAGES, OFFER, OFFER_LIVE } from '../data.js'
+import { CONTACT, PACKAGES, offerPrice } from '../data.js'
 import { Button } from './ui.jsx'
 
 const FIELD = 'mt-2 w-full rounded-xl border border-line bg-ink px-4 py-3 text-base font-normal text-cream placeholder:text-muted/70 transition focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40'
@@ -23,7 +23,8 @@ function ContactForm({ pkg, setPkg }) {
     e.preventDefault()
     const form = e.currentTarget
     const data = new FormData(form)
-    if (OFFER_LIVE && data.get('package') === OFFER.tier) data.set('package', `${OFFER.tier}, New Year offer $${OFFER.price}`)
+    const tier = data.get('package')
+    if (offerPrice(tier)) data.set('package', `${tier}, New Year offer $${offerPrice(tier)}`)
     setFallback(`Hi Ahmed, I'm ${data.get('name')} from ${data.get('restaurant')}. Package: ${data.get('package')}. ${data.get('message')}`)
     data.append('access_key', CONTACT.web3formsKey)
     data.append('subject', `New reel enquiry: ${data.get('restaurant')}`)
@@ -71,7 +72,7 @@ function ContactForm({ pkg, setPkg }) {
         <Field label="Package">
           <select name="package" value={pkg} onChange={(e) => setPkg(e.target.value)} className={FIELD}>
             <option value="Not sure yet">Not sure yet</option>
-            {PACKAGES.map((p) => <option key={p.tier} value={p.tier}>{p.tier}: {p.name}, {OFFER_LIVE && p.tier === OFFER.tier ? `$${OFFER.price} (New Year offer)` : `$${p.price}`}</option>)}
+            {PACKAGES.map((p) => <option key={p.tier} value={p.tier}>{p.tier}: {p.name}, {offerPrice(p.tier) ? `$${offerPrice(p.tier)} (New Year offer)` : `$${p.price}`}</option>)}
             <option value="Monthly">Monthly</option>
           </select>
         </Field>

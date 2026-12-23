@@ -60,10 +60,12 @@ export const PACKAGES = [
 
 // New Year offer = founding-client offer in pricing/packages.md. Hides itself after `ends`.
 // Set `on: false` as soon as 3 clients have paid.
-export const OFFER = { on: true, tier: 'Basic', price: 30, ends: '2027-01-15T23:59:59+05:00', endsLabel: '15 January' }
+export const OFFER = { on: true, prices: { Basic: 30, Standard: 60, Premium: 120 }, ends: '2027-01-15T23:59:59+05:00', endsLabel: '15 January' }
 export const OFFER_LIVE = OFFER.on && Date.now() < Date.parse(OFFER.ends)
+// Offer price of a package, or undefined when there is no offer on it right now.
+export const offerPrice = (tier) => (OFFER_LIVE ? OFFER.prices[tier] : undefined)
 
-export const MONTHLY ={ price: 240, body: '4 Standard reels a month (one a week), covers and captions included. Minimum 2 months.' }
+export const MONTHLY = { price: 240, body: '4 Standard reels a month (one a week), covers and captions included. Minimum 2 months.' }
 
 export const ADDONS = [
   ['Extra reel', '+$45'],
