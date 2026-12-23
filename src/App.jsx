@@ -295,7 +295,7 @@ function Packages({ setPkg }) {
         </SectionTitle>
         {OFFER_LIVE && (
           <p className="mb-10 rounded-2xl border border-brand/60 p-5">
-            <strong className="text-brand">New Year offer</strong> for the first 3 clients who order directly with me (this form, WhatsApp or a DM), until {OFFER.endsLabel}. In return: an honest review and permission to show your reel as my work.
+            <strong className="text-brand">New Year offer</strong> for the first 3 clients who order directly with me (contact form, WhatsApp or DM), until {OFFER.endsLabel}. In return: an honest review and permission to show your reel as my work.
           </p>
         )}
         <div className="grid items-start gap-6 md:grid-cols-3">
