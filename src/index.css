@@ -20,6 +20,18 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 body { @apply bg-ink text-cream font-sans antialiased; }
 ::selection { @apply bg-brand text-ink; }
 
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in { animation: rise 0.7s ease-out; }
+  .marquee { animation: slide 45s linear infinite; }
+  /* Scroll reveal. Browsers without view timelines just show the content. */
+  @supports (animation-timeline: view()) {
+    .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }

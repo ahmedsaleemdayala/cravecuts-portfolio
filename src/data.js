@@ -5,6 +5,8 @@ export const CONTACT = {
   handle: '@cravecutsbyahmed',
   fiverr: 'https://www.fiverr.com/s/kX2mA2N',
   upwork: 'https://www.upwork.com/freelancers/~01f5ef81da407bba72',
+  // Web3Forms access key: it is public by design (can only email Ahmed's inbox). Get it at web3forms.com.
+  web3formsKey: 'c9680a10-4fae-403b-8eb1-232fa7620655',
   // WhatsApp number in international format, digits only (no +, no spaces). Empty = button hidden.
   whatsapp: '923333093878',
   whatsappText: "Hi Ahmed, I saw your reels on cravecuts.vercel.app and I'd like a promo reel for my restaurant.",
@@ -12,33 +14,35 @@ export const CONTACT = {
 
 // Concept reels for FICTIONAL brands. Never present as client work.
 export const REELS = [
-  { slug: 'saffron-and-bean', brand: 'Saffron & Bean', style: 'Café', city: 'Dubai Marina' },
-  { slug: 'blaze-and-bun', brand: 'Blaze & Bun', style: 'Burgers', city: 'London' },
-  { slug: 'zaitoon-grill', brand: 'Zaitoon Grill', style: 'Arabic grill', city: 'Downtown Dubai' },
-  { slug: 'velvet-and-crumb', brand: 'Velvet & Crumb', style: 'Desserts', city: 'Brooklyn' },
-  { slug: 'ember-and-slice', brand: 'Ember & Slice', style: 'Pizza', city: 'Chicago' },
-  { slug: 'sable-room', brand: 'Sable Room', style: 'Fine dining', city: 'Riyadh' },
-  { slug: 'smoke-and-timber', brand: 'Smoke & Timber', style: 'Texas BBQ', city: 'Austin' },
-  { slug: 'masala-lane', brand: 'Masala Lane', style: 'Biryani & curry', city: 'Birmingham' },
-  { slug: 'noor-majlis', brand: 'Noor Majlis', style: 'Ramadan iftar', city: 'Dubai' },
-  { slug: 'yolk-and-linen', brand: 'Yolk & Linen', style: 'Brunch café', city: 'Manchester' },
-  { slug: 'holler-and-crunch', brand: 'Holler & Crunch', style: 'Hot chicken', city: 'Atlanta' },
-  { slug: 'neon-dallah', brand: 'Neon Dallah', style: 'Karak cafeteria', city: 'Sharjah' },
-  { slug: 'jamr-and-saj', brand: 'Jamr & Saj', style: 'Street food', city: 'Jeddah' },
-  { slug: 'copper-crema', brand: 'Copper Crema', style: 'Specialty coffee', city: 'London' },
-  { slug: 'hilal-and-honey', brand: 'Hilal & Honey', style: 'Ramadan sweets', city: 'Riyadh' },
-  { slug: 'noon-and-nutmeg', brand: 'Noon & Nutmeg', style: 'Neighbourhood cafe', city: 'Doha' },
-  { slug: 'alder-and-dune', brand: 'Alder & Dune', style: 'Luxury hotel', city: 'Dubai' },
-  { slug: 'double-cheeseburger', brand: 'Unbranded sample', style: 'Burger fast cut', city: 'any city' },
+  { slug: 'saffron-and-bean', brand: 'Saffron & Bean', style: 'Café', city: 'Dubai Marina', cat: 'Cafés & sweets' },
+  { slug: 'blaze-and-bun', brand: 'Blaze & Bun', style: 'Burgers', city: 'London', cat: 'Burgers & grill' },
+  { slug: 'zaitoon-grill', brand: 'Zaitoon Grill', style: 'Arabic grill', city: 'Downtown Dubai', cat: 'Arabic & Ramadan' },
+  { slug: 'velvet-and-crumb', brand: 'Velvet & Crumb', style: 'Desserts', city: 'Brooklyn', cat: 'Cafés & sweets' },
+  { slug: 'ember-and-slice', brand: 'Ember & Slice', style: 'Pizza', city: 'Chicago', cat: 'Restaurants & hotels' },
+  { slug: 'sable-room', brand: 'Sable Room', style: 'Fine dining', city: 'Riyadh', cat: 'Restaurants & hotels' },
+  { slug: 'smoke-and-timber', brand: 'Smoke & Timber', style: 'Texas BBQ', city: 'Austin', cat: 'Burgers & grill' },
+  { slug: 'masala-lane', brand: 'Masala Lane', style: 'Biryani & curry', city: 'Birmingham', cat: 'Restaurants & hotels' },
+  { slug: 'noor-majlis', brand: 'Noor Majlis', style: 'Ramadan iftar', city: 'Dubai', cat: 'Arabic & Ramadan' },
+  { slug: 'yolk-and-linen', brand: 'Yolk & Linen', style: 'Brunch café', city: 'Manchester', cat: 'Cafés & sweets' },
+  { slug: 'holler-and-crunch', brand: 'Holler & Crunch', style: 'Hot chicken', city: 'Atlanta', cat: 'Burgers & grill' },
+  { slug: 'neon-dallah', brand: 'Neon Dallah', style: 'Karak cafeteria', city: 'Sharjah', cat: 'Arabic & Ramadan' },
+  { slug: 'jamr-and-saj', brand: 'Jamr & Saj', style: 'Street food', city: 'Jeddah', cat: 'Arabic & Ramadan' },
+  { slug: 'copper-crema', brand: 'Copper Crema', style: 'Specialty coffee', city: 'London', cat: 'Cafés & sweets' },
+  { slug: 'hilal-and-honey', brand: 'Hilal & Honey', style: 'Ramadan sweets', city: 'Riyadh', cat: 'Arabic & Ramadan' },
+  { slug: 'noon-and-nutmeg', brand: 'Noon & Nutmeg', style: 'Neighbourhood cafe', city: 'Doha', cat: 'Cafés & sweets' },
+  { slug: 'alder-and-dune', brand: 'Alder & Dune', style: 'Luxury hotel', city: 'Dubai', cat: 'Restaurants & hotels' },
+  { slug: 'double-cheeseburger', brand: 'Unbranded sample', style: 'Burger fast cut', city: 'any city', cat: 'Burgers & grill' },
 ]
 
+export const CATEGORIES = ['Cafés & sweets', 'Burgers & grill', 'Arabic & Ramadan', 'Restaurants & hotels']
+
 export const FEATURES = [
-  { title: 'Menu & prices on screen', body: 'Your dishes and exact prices appear right on the reel, so viewers know what to order.' },
-  { title: 'Offer card built in', body: 'Meal deal, weekend offer or family feast, shown as a bold card before the end.' },
-  { title: 'Beat-synced music', body: 'Every cut lands on the beat. Original, royalty-free music, safe for Instagram, TikTok and YouTube.' },
-  { title: 'No filming day', body: 'Food shots are AI-generated to match photos of your real dishes. Or I edit your own clips.' },
-  { title: 'Arabic or English', body: 'On-screen text in English, with an Arabic version available for Gulf audiences.' },
-  { title: 'Ready to post', body: '9:16 vertical, 1080×1920, with a cover image and caption on Standard and Premium.' },
+  { icon: 'menu', title: 'Menu & prices on screen', body: 'Your dishes and exact prices appear right on the reel, so viewers know what to order.' },
+  { icon: 'offer', title: 'Offer card built in', body: 'Meal deal, weekend offer or family feast, shown as a bold card before the end.' },
+  { icon: 'music', title: 'Beat-synced music', body: 'Every cut lands on the beat. Original, royalty-free music, safe for Instagram, TikTok and YouTube.' },
+  { icon: 'camera', title: 'No filming day', body: 'Food shots are AI-generated to match photos of your real dishes. Or I edit your own clips.' },
+  { icon: 'language', title: 'Arabic or English', body: 'On-screen text in English, with an Arabic version available for Gulf audiences.' },
+  { icon: 'phone', title: 'Ready to post', body: '9:16 vertical, 1080×1920, with a cover image and caption on Standard and Premium.' },
 ]
 
 export const STEPS = [
