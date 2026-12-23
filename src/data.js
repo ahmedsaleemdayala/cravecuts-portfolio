@@ -58,7 +58,12 @@ export const PACKAGES = [
   { tier: 'Premium', name: 'Reel Pack', price: 180, items: ['3 reels · 25–30 sec each', 'Different dishes or offers', 'Covers + captions', '3 revisions', '6 days'] },
 ]
 
-export const MONTHLY = { price: 240, body: '4 Standard reels a month (one a week), covers and captions included. Minimum 2 months.' }
+// New Year offer = founding-client offer in pricing/packages.md. Hides itself after `ends`.
+// Set `on: false` as soon as 3 clients have paid.
+export const OFFER = { on: true, tier: 'Basic', price: 30, ends: '2027-01-15T23:59:59+05:00', endsLabel: '15 January' }
+export const OFFER_LIVE = OFFER.on && Date.now() < Date.parse(OFFER.ends)
+
+export const MONTHLY ={ price: 240, body: '4 Standard reels a month (one a week), covers and captions included. Minimum 2 months.' }
 
 export const ADDONS = [
   ['Extra reel', '+$45'],

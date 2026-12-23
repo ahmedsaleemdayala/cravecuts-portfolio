@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CONTACT, PACKAGES } from '../data.js'
+import { CONTACT, PACKAGES, OFFER, OFFER_LIVE } from '../data.js'
 import { Button } from './ui.jsx'
 
 const FIELD = 'mt-2 w-full rounded-xl border border-line bg-ink px-4 py-3 text-base font-normal text-cream placeholder:text-muted/70 transition focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40'
@@ -23,6 +23,7 @@ function ContactForm({ pkg, setPkg }) {
     e.preventDefault()
     const form = e.currentTarget
     const data = new FormData(form)
+    if (OFFER_LIVE && data.get('package') === OFFER.tier) data.set('package', `${OFFER.tier}, New Year offer $${OFFER.price}`)
     setFallback(`Hi Ahmed, I'm ${data.get('name')} from ${data.get('restaurant')}. Package: ${data.get('package')}. ${data.get('message')}`)
     data.append('access_key', CONTACT.web3formsKey)
     data.append('subject', `New reel enquiry: ${data.get('restaurant')}`)
@@ -51,7 +52,7 @@ function ContactForm({ pkg, setPkg }) {
     return (
       <div role="status" ref={(el) => el?.scrollIntoView({ block: 'center' })} className="flex min-h-96 flex-col items-center justify-center rounded-3xl border border-brand/60 bg-card p-8 text-center">
         <svg viewBox="0 0 24 24" className="h-16 w-16 text-brand" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="m7.5 12.5 3 3 6-6.5" /></svg>
-        <h3 className="mt-5 font-display text-3xl uppercase">Message sent</h3>
+        <h3 className="mt-5 heading text-3xl">Message sent</h3>
         <p className="mt-3 max-w-sm text-cream/85">Thank you. I'll reply to your email with a plan and the right package.</p>
         <Button type="button" variant="ghost" className="mt-6" onClick={() => setStatus('idle')}>Send another message</Button>
       </div>
@@ -70,7 +71,7 @@ function ContactForm({ pkg, setPkg }) {
         <Field label="Package">
           <select name="package" value={pkg} onChange={(e) => setPkg(e.target.value)} className={FIELD}>
             <option value="Not sure yet">Not sure yet</option>
-            {PACKAGES.map((p) => <option key={p.tier} value={p.tier}>{p.tier}: {p.name}, ${p.price}</option>)}
+            {PACKAGES.map((p) => <option key={p.tier} value={p.tier}>{p.tier}: {p.name}, {OFFER_LIVE && p.tier === OFFER.tier ? `$${OFFER.price} (New Year offer)` : `$${p.price}`}</option>)}
             <option value="Monthly">Monthly</option>
           </select>
         </Field>
@@ -133,7 +134,7 @@ export default function Contact({ pkg, setPkg }) {
       <div className="pointer-events-none absolute -bottom-52 left-0 h-[30rem] w-[50rem] rounded-full bg-brand/25 blur-[140px]" />
       <div className="relative mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-[1fr_1.15fr] md:py-28">
         <div>
-          <h2 className="font-display text-5xl leading-none uppercase sm:text-6xl">Want one for <span className="text-brand">your place?</span></h2>
+          <h2 className="text-4xl leading-tight sm:text-5xl">Want one for <span className="text-brand">your place?</span></h2>
           <p className="mt-6 max-w-md text-lg text-cream/85">
             Tell me your restaurant, city and the dishes you want to push. I'll reply with a plan and the right package.
           </p>

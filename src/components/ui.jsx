@@ -1,6 +1,6 @@
 export function Logo({ size = 'h-10 w-10' }) {
   return (
-    <span className={`${size} inline-flex items-center justify-center rounded-full border-2 border-brand font-display text-cream`}>
+    <span className={`${size} inline-flex items-center justify-center rounded-full border-2 border-brand font-logo text-cream`}>
       CC
     </span>
   )
