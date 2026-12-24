@@ -17,6 +17,7 @@ export const REELS = [
   { slug: 'saffron-and-bean', brand: 'Saffron & Bean', style: 'Café', city: 'Dubai Marina', cat: 'Cafés & sweets' },
   { slug: 'blaze-and-bun', brand: 'Blaze & Bun', style: 'Burgers', city: 'London', cat: 'Burgers & grill' },
   { slug: 'zaitoon-grill', brand: 'Zaitoon Grill', style: 'Arabic grill', city: 'Downtown Dubai', cat: 'Arabic & Ramadan' },
+  { slug: 'dewra-serum', brand: 'Dewra', style: 'UGC skincare ad', city: 'Online brand', cat: 'Product ads' },
   { slug: 'velvet-and-crumb', brand: 'Velvet & Crumb', style: 'Desserts', city: 'Brooklyn', cat: 'Cafés & sweets' },
   { slug: 'ember-and-slice', brand: 'Ember & Slice', style: 'Pizza', city: 'Chicago', cat: 'Restaurants & hotels' },
   { slug: 'sable-room', brand: 'Sable Room', style: 'Fine dining', city: 'Riyadh', cat: 'Restaurants & hotels' },
@@ -34,7 +35,7 @@ export const REELS = [
   { slug: 'double-cheeseburger', brand: 'Unbranded sample', style: 'Burger fast cut', city: 'any city', cat: 'Burgers & grill' },
 ]
 
-export const CATEGORIES = ['Cafés & sweets', 'Burgers & grill', 'Arabic & Ramadan', 'Restaurants & hotels']
+export const CATEGORIES = ['Cafés & sweets', 'Burgers & grill', 'Arabic & Ramadan', 'Restaurants & hotels', 'Product ads']
 
 export const FEATURES = [
   { icon: 'menu', title: 'Menu & prices on screen', body: 'Your dishes and exact prices appear right on the reel, so viewers know what to order.' },
@@ -82,6 +83,7 @@ export const FAQ = [
   { q: 'Is the music copyright-free?', a: 'Yes. It is original and royalty-free, so you can post on Instagram, TikTok, Facebook and YouTube without copyright claims.' },
   { q: 'Do I need to label it as AI on Instagram?', a: 'Instagram asks for an AI label on AI-generated content. It is one toggle when you post, and I will show you where.' },
   { q: 'Are the reels on this page client work?', a: 'No. They are concept reels made for fictional brands, to show the style. Your reel is made for your place, with your dishes and prices.' },
+  { q: 'Do you make ads for online or product brands?', a: 'Yes. I make short 9:16 AI UGC-style ads for online brands, built from your own product photos, with a voiceover and captions. The presenter is AI-generated, not a real customer. See the "Product ads" sample above: a concept ad for a fictional skincare brand.' },
   { q: 'Can you guarantee more orders?', a: 'Nobody can honestly guarantee that. I guarantee a polished, on-brand reel delivered on time.' },
   { q: 'How do I pay?', a: 'Order through Fiverr or Upwork, or pay directly via Payoneer: 50% upfront, 50% on delivery.' },
 ]

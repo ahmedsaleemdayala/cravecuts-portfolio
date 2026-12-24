@@ -104,7 +104,7 @@ function HeroReels() {
   )
 }
 
-function Hero() {
+function Hero({ setCat }) {
   return (
     <section id="top" className="relative overflow-hidden">
       <div className="pointer-events-none absolute -top-40 right-[-10%] h-[42rem] w-[42rem] rounded-full bg-brand/30 blur-[140px]" />
@@ -120,6 +120,10 @@ function Hero() {
             <Button href="#contact">Get a reel</Button>
             <Button href="#work" variant="ghost">See sample reels</Button>
           </div>
+          <p className="mt-5 text-sm text-muted">
+            Selling a product online? I make short AI product ads too.{' '}
+            <a href="#work" onClick={() => setCat('Product ads')} className="font-bold whitespace-nowrap text-cream underline decoration-brand decoration-2 underline-offset-4 transition hover:text-brand">See the sample</a>
+          </p>
           <dl className="mt-10 flex max-w-lg flex-wrap gap-x-10 gap-y-4 border-t border-line pt-6">
             {[[`$${PACKAGES[0].price}`, 'Starting price'], ['3–4 days', 'Single reel delivery'], ['EN + AR', 'On-screen text']].map(([v, l]) => (
               <div key={l} className="flex flex-col-reverse">
@@ -150,15 +154,14 @@ function StyleStrip() {
   )
 }
 
-function Work() {
-  const [cat, setCat] = useState('All')
+function Work({ cat, setCat }) {
   const [all, setAll] = useState(false)
   const matches = cat === 'All' ? REELS : REELS.filter((r) => r.cat === cat)
   const shown = cat === 'All' && !all ? matches.slice(0, FIRST) : matches
   return (
     <section id="work" className="mx-auto max-w-6xl px-5 py-20 md:py-28">
-      <SectionTitle title="Pick a style that fits your kitchen">
-        Concept reels made for fictional brands, to show what your place could look like. Tap the speaker for sound.
+      <SectionTitle title="Pick a style that fits your brand">
+        Concept reels made for fictional brands, to show what your place or product could look like. Tap the speaker for sound.
       </SectionTitle>
       <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter reels by style">
         {['All', ...CATEGORIES].map((c) => (
@@ -404,15 +407,16 @@ function WhatsAppButton() {
 
 export default function App() {
   const [pkg, setPkg] = useState('Not sure yet') // package picked in Packages, preselected in the contact form
+  const [cat, setCat] = useState('All') // reel filter in Work, also set by the product-ad link in Hero
   return (
     <>
       <a href="#work" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[60] focus:rounded focus:bg-brand focus:px-3 focus:py-2 focus:text-ink">Skip to work</a>
       <OfferBar />
       <Header />
       <main>
-        <Hero />
+        <Hero setCat={setCat} />
         <StyleStrip />
-        <Work />
+        <Work cat={cat} setCat={setCat} />
         <Features />
         <How />
         <Packages setPkg={setPkg} />
